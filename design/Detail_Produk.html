@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase — Detail Produk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4092fd952095064a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1E7DD',
+        'on-success-container': '#0A3622',
+        'warning': '#995404',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3CD',
+        'on-warning-container': '#664D03',
+        'info': '#0C5460',
+        'on-info': '#FFFFFF',
+        'info-container': '#D1ECF1',
+        'on-info-container': '#084298',
+        'light-primary': '#8E4959',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D48495',
+        'light-on-primary-container': '#591F2E',
+        'light-secondary': '#78555C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD1D9',
+        'light-on-secondary-container': '#7B575E',
+        'light-tertiary': '#306A41',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6DA87A',
+        'light-on-tertiary-container': '#003C1B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#211A1B',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#E4D7D8',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FEF0F1',
+        'light-surface-container': '#F8EBEC',
+        'light-surface-container-high': '#F3E5E6',
+        'light-surface-container-highest': '#EDDFE0',
+        'light-on-surface': '#211A1B',
+        'light-surface-variant': '#F4DDE0',
+        'light-on-surface-variant': '#524345',
+        'light-outline': '#857375',
+        'light-outline-variant': '#D7C1C4',
+        'light-inverse-surface': '#362E30',
+        'light-inverse-on-surface': '#FBEDEE',
+        'light-inverse-primary': '#FFB1C1',
+        'dark-primary': '#FFB1C1',
+        'dark-on-primary': '#561C2C',
+        'dark-primary-container': '#D48495',
+        'dark-on-primary-container': '#591F2E',
+        'dark-secondary': '#E8BBC3',
+        'dark-on-secondary': '#45282E',
+        'dark-secondary-container': '#604047',
+        'dark-on-secondary-container': '#D9ADB5',
+        'dark-tertiary': '#98D5A3',
+        'dark-on-tertiary': '#003919',
+        'dark-tertiary-container': '#6DA87A',
+        'dark-on-tertiary-container': '#003C1B',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#181213',
+        'dark-on-background': '#EDDFE0',
+        'dark-surface': '#181213',
+        'dark-surface-dim': '#181213',
+        'dark-surface-bright': '#3F3738',
+        'dark-surface-container-lowest': '#130D0E',
+        'dark-surface-container-low': '#211A1B',
+        'dark-surface-container': '#251E1F',
+        'dark-surface-container-high': '#2F2829',
+        'dark-surface-container-highest': '#3B3334',
+        'dark-on-surface': '#EDDFE0',
+        'dark-surface-variant': '#524345',
+        'dark-on-surface-variant': '#D7C1C4',
+        'dark-outline': '#9F8C8F',
+        'dark-outline-variant': '#524345',
+        'dark-inverse-surface': '#EDDFE0',
+        'dark-inverse-on-surface': '#362E30',
+        'dark-inverse-primary': '#8E4959',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Customer Header (Verbatim Shell Parity) -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b-2 border-light-on-surface">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="#beranda" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center border-2 border-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">ShopEase</span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#beranda" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Beranda</a>
+          <a href="#katalog" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary underline underline-offset-8 decoration-2">Katalog</a>
+          <a href="#pesanan" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Pesanan Saya</a>
+        </nav>
+      </div>
+
+      <div class="flex-1 max-w-md hidden sm:block">
+        <label class="relative flex items-center w-full">
+          <span class="sr-only">Cari produk di katalog</span>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Cari jam tangan, kacamata, dompet..." class="w-full pl-9 pr-3 py-2 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant border-2 border-light-outline-variant focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-0 focus:outline-none font-body text-body-md transition-colors duration-state-change">
+        </label>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#admin" data-design-text-token="label-md" class="font-label text-label-md px-3 py-2 rounded border-2 border-light-outline-variant text-light-on-surface-variant hover:border-light-on-surface hover:text-light-on-surface transition-colors duration-state-change">
+          Panel Admin
+        </a>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Keranjang</span>
+          <span id="detail-cart-count" data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary tabular-nums">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm">
+      <a href="#beranda" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Beranda</a>
+      <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+      <a href="#katalog" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Jam &amp; Kacamata</a>
+      <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Jam Tangan Analog Kulit 40mm</span>
+    </nav>
+
+    <!-- Detail Produk Grid (FR-07..FR-12) -->
+    <section aria-label="Informasi detail produk" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left: Product Photo Gallery (FR-07) -->
+      <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md overflow-hidden shadow-[4px_4px_0px_0px_#191C1B]">
+          <img id="main-product-image" src="https://lh3.googleusercontent.com/aida/ALJJyrCYDvW5SmKIulPsu1vLrnNS9yAT-W-KzlkGmyItU59H-Gx4KlS7YmpggT882LNyUXKL3mb8fEgK53xTT181NM7KJW6dy46J8BJXMSPg4ANlgDRm_aEbqqp-t5y-Ss8Cn_ky9Vf2GvThNg_r38QT9iiW0l9-IGPaKLAMipJrSpwGmdQya4n4tiyGIe2pCYznmWjrgRbcKSxT13CiMoQx9gGUpQYc7LjToGGz9BJAW-7bNj1kCCKceIoM" alt="Tampilan utama Jam Tangan Analog Kulit 40mm" class="w-full h-[420px] object-cover" data-stitch-original-src="5a0af4c9864a0efd===../../images/acc_jam_tangan.jpg">
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <button type="button" data-img="../../images/acc_jam_tangan.jpg" aria-label="Lihat foto jam tangan tampak depan" class="thumb-btn bg-light-surface-container-lowest border-2 border-light-primary rounded overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYDvW5SmKIulPsu1vLrnNS9yAT-W-KzlkGmyItU59H-Gx4KlS7YmpggT882LNyUXKL3mb8fEgK53xTT181NM7KJW6dy46J8BJXMSPg4ANlgDRm_aEbqqp-t5y-Ss8Cn_ky9Vf2GvThNg_r38QT9iiW0l9-IGPaKLAMipJrSpwGmdQya4n4tiyGIe2pCYznmWjrgRbcKSxT13CiMoQx9gGUpQYc7LjToGGz9BJAW-7bNj1kCCKceIoM" alt="Tampak depan jam tangan analog" class="w-full h-24 object-cover" data-stitch-original-src="5a0af4c9864a0efd===../../images/acc_jam_tangan.jpg">
+          </button>
+          <button type="button" data-img="../../images/acc_dompet_kulit.jpg" aria-label="Lihat padanan aksesori kulit" class="thumb-btn bg-light-surface-container-lowest border-2 border-light-outline-variant hover:border-light-on-surface rounded overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHxrkMdvLXp4cm_XtwGRRBLs5vf_Qi7J0dWHjqQKJ-QLMWTqBBtTIj9cy19zlMYfhGiGc6qRwXCjfr-s8nWnuBkdPH7lzwQwMBTl0naR7lysJ-wWss7C3y2vM4F7E8K3lesbtTwypjXh83rJGr161WW86PkoYVc6SxlTNqJMQBVUF6DAFwseK_E2K8twRvT-zl_ijvTN341VjZsRaaGQHgbXpeu8ul_4_KA4ihpgGnCi8cN2SLySz3fQ" alt="Padanan dompet kulit nabati" class="w-full h-24 object-cover" data-stitch-original-src="b979ac3c295f13e2===../../images/acc_dompet_kulit.jpg">
+          </button>
+          <button type="button" data-img="../../images/acc_ikat_pinggang.jpg" aria-label="Lihat detail tali kulit" class="thumb-btn bg-light-surface-container-lowest border-2 border-light-outline-variant hover:border-light-on-surface rounded overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbXpOfk5XA5-aBcap0Fg7WlS6-x8rXHcz3MLUBcKLi2o4N25V2gQF3FXr7IGNdJEyB_wINjlQUkg_4puiVUOTHQyO35v5plKK5ZubVU4Gagt5uv7As37cngqnEy7S5jqHn410W-ZxVA0OZvEcFQL-aheluKtvrkcJRdeEk129p07StxsOO2GCVmQV0vMMNgLOHhkx5gQ7vIyPfYznavpq5bq4gmEYeRj7-ZT7ZfVZ_-OFp4xL4333p9X_R" alt="Detail bahan kulit asli" class="w-full h-24 object-cover" data-stitch-original-src="6fc56e656ee3ec65===../../images/acc_ikat_pinggang.jpg">
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Product Info, Stock, Stepper, CTA (FR-08..FR-12) -->
+      <div class="lg:col-span-6 bg-light-surface-container-lowest border-2 border-light-on-surface rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant">
+            Jam &amp; Kacamata
+          </span>
+          <!-- Stock info (FR-10) -->
+          <span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            Stok Tersedia: 14 unit
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+            Jam Tangan Analog Kulit 40mm
+          </h1>
+          <div class="flex items-baseline gap-gutter-md">
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">
+              Rp 540.000
+            </p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SKU: SE-AKS-040</span>
+          </div>
+        </div>
+
+        <!-- Description (FR-09) -->
+        <div class="border-t-2 border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Deskripsi Produk</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+            Jam tangan analog berdiameter 40 mm dengan dial hijau hutan yang kontras, mesin kuarsa presisi asal Jepang, kaca mineral anti-gores, dan tali kulit sapi asli yang nyaman dipakai sepanjang hari.
+          </p>
+          <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm">
+            <div class="bg-light-surface-container-low rounded p-3 border border-light-outline-variant">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Material &amp; Tali</dt>
+              <dd data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Baja 316L + Kulit Asli</dd>
+            </div>
+            <div class="bg-light-surface-container-low rounded p-3 border border-light-outline-variant">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Diameter &amp; Ketahanan Air</dt>
+              <dd data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">40 mm (5 ATM)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Quantity Stepper & Add to Cart (FR-11, FR-12) -->
+        <div class="border-t-2 border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Jumlah Pembelian</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Maksimal 14 unit sesuai stok</span>
+            </div>
+
+            <div class="inline-flex items-center border-2 border-light-on-surface rounded bg-light-surface-container-lowest">
+              <button id="qty-dec" type="button" aria-label="Kurangi jumlah" class="w-10 h-10 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="qty-val" data-design-text-token="title-md" class="w-12 text-center font-title text-title-md text-light-on-surface tabular-nums">1</span>
+              <button id="qty-inc" type="button" aria-label="Tambah jumlah" class="w-10 h-10 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-2 px-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Subtotal</span>
+            <span id="detail-subtotal" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tabular-nums">Rp 540.000</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-gutter-md">
+            <button id="detail-add-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-light-primary text-light-on-primary border-2 border-light-on-surface shadow-[2px_2px_0px_0px_#191C1B] hover:bg-light-primary-container active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_shopping_cart</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Tambah ke Keranjang</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Beli Langsung</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Shared Customer Footer (Verbatim Shell Parity) -->
+  <footer class="bg-light-surface-container-lowest border-t-2 border-light-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">ShopEase</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Platform E-Commerce dengan Midtrans Snap</span>
+      </div>
+      <div class="flex items-center gap-gutter-lg">
+        <span data-design-text-token="body-sm" class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">lock</span>
+          Pembayaran terverifikasi server &amp; webhook
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var unitPrice = 540000;
+      var maxStock = 14;
+      var qty = 1;
+      var cartCount = 2;
+
+      var qtyVal = document.getElementById('qty-val');
+      var subtotalEl = document.getElementById('detail-subtotal');
+      var cartCountEl = document.getElementById('detail-cart-count');
+      var mainImg = document.getElementById('main-product-image');
+
+      function formatRp(num) {
+        return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function updateUI() {
+        qtyVal.textContent = String(qty);
+        subtotalEl.textContent = formatRp(qty * unitPrice);
+      }
+
+      document.getElementById('qty-dec').addEventListener('click', function () {
+        if (qty > 1) { qty--; updateUI(); }
+      });
+      document.getElementById('qty-inc').addEventListener('click', function () {
+        if (qty < maxStock) { qty++; updateUI(); }
+      });
+
+      document.getElementById('detail-add-btn').addEventListener('click', function () {
+        cartCount += qty;
+        cartCountEl.textContent = String(cartCount);
+        var label = this.querySelector('span[data-design-text-token]');
+        if (label) {
+          var prev = label.textContent;
+          label.textContent = 'Tersimpan di Keranjang';
+          setTimeout(function () { label.textContent = prev; }, 1000);
+        }
+      });
+
+      document.querySelectorAll('.thumb-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-img');
+          if (src && mainImg) mainImg.src = src;
+          document.querySelectorAll('.thumb-btn').forEach(function (b) {
+            b.classList.remove('border-light-primary');
+            b.classList.add('border-light-outline-variant');
+          });
+          btn.classList.remove('border-light-outline-variant');
+          btn.classList.add('border-light-primary');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

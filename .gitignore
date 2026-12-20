@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build & output
+.next/
+out/
+build/
+dist/
+.vercel/
+
+# Testing & coverage
+coverage/
+
+# TypeScript & caches
+*.tsbuildinfo
+next-env.d.ts
+
+# Local runtime database (Next.js backend JSON store)
+data/shopease-db.json
+data/*.tmp
+
+# Environment variables
+.env*
+!.env.example
+
+# Debug & logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Misc temp
+*.tmp
+*.bak

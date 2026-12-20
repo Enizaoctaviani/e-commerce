@@ -1,0 +1,6 @@
+{
+  "name": "ShopEase — Platform E-Commerce & Pembayaran Midtrans",
+  "description": "Aplikasi e-commerce responsif berbahasa Indonesia lengkap dengan katalog produk, keranjang belanja, checkout Midtrans Snap, konfirmasi pembayaran berbasis webhook, dan dashboard admin operasional.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,358 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // === Primitive Helpers ===
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'enizaoktaviani@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isNonEmptyString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // === Validation Blueprints ===
+    function isValidCategory(data) {
+      return data.keys().hasAll(['name', 'slug', 'description', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'slug', 'description', 'createdAt', 'updatedAt'])
+        && isNonEmptyString(data.name, 2, 60)
+        && isNonEmptyString(data.slug, 2, 80) && data.slug.matches('^[a-z0-9\\-]+$')
+        && data.description is string && data.description.size() <= 240
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'categoryId', 'categoryName', 'categorySlug', 'name', 'slug', 'sku',
+          'description', 'price', 'stock', 'imageUrl', 'gallery', 'specs',
+          'isActive', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'categoryId', 'categoryName', 'categorySlug', 'name', 'slug', 'sku',
+          'description', 'price', 'stock', 'imageUrl', 'gallery', 'specs',
+          'isActive', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.categoryId)
+        && isNonEmptyString(data.categoryName, 2, 60)
+        && isNonEmptyString(data.categorySlug, 2, 80) && data.categorySlug.matches('^[a-z0-9\\-]+$')
+        && isNonEmptyString(data.name, 3, 120)
+        && isNonEmptyString(data.slug, 3, 140) && data.slug.matches('^[a-z0-9\\-]+$')
+        && isNonEmptyString(data.sku, 2, 40) && data.sku.matches('^[A-Z0-9\\-]+$')
+        && isNonEmptyString(data.description, 10, 1000)
+        && data.price is int && data.price >= 1000 && data.price <= 1000000000
+        && data.stock is int && data.stock >= 0 && data.stock <= 1000000
+        && isNonEmptyString(data.imageUrl, 1, 1000)
+        && data.gallery is list && data.gallery.size() >= 1 && data.gallery.size() <= 5
+        && data.gallery[0] is string && data.gallery[0].size() <= 1000
+        && data.specs is list && data.specs.size() <= 6
+        && (data.specs.size() == 0 || data.specs[0] is map)
+        && data.isActive is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderStatus(st) {
+      return st in ['AWAITING_PAYMENT', 'PROCESSING', 'SHIPPED', 'COMPLETED', 'CANCELLED'];
+    }
+
+    function isValidPaymentStatus(st) {
+      return st in ['PENDING', 'PAID', 'EXPIRED', 'CANCELLED', 'DENIED', 'REFUNDED'];
+    }
+
+    function isValidMidtransStatus(st) {
+      return st in ['pending', 'settlement', 'capture', 'expire', 'cancel', 'deny', 'refund', 'partial_refund'];
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderNumber', 'ownerId', 'items', 'recipientName', 'phone', 'email',
+          'address', 'city', 'postalCode', 'subtotal', 'shippingCost', 'total',
+          'orderStatus', 'paymentStatus', 'paymentMethodType', 'paymentMethodLabel',
+          'paymentCode', 'transactionId', 'snapToken', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderNumber', 'ownerId', 'items', 'recipientName', 'phone', 'email',
+          'address', 'city', 'postalCode', 'subtotal', 'shippingCost', 'total',
+          'orderStatus', 'paymentStatus', 'paymentMethodType', 'paymentMethodLabel',
+          'paymentCode', 'transactionId', 'snapToken', 'paidAt', 'createdAt', 'updatedAt'
+        ])
+        && isNonEmptyString(data.orderNumber, 5, 40) && data.orderNumber.matches('^[A-Z0-9\\-]+$')
+        && isValidId(data.ownerId)
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 20
+        && data.items[0] is map
+        && isNonEmptyString(data.recipientName, 2, 120)
+        && isNonEmptyString(data.phone, 8, 24)
+        && isNonEmptyString(data.email, 5, 160)
+        && isNonEmptyString(data.address, 8, 400)
+        && isNonEmptyString(data.city, 2, 100)
+        && isNonEmptyString(data.postalCode, 4, 10)
+        && data.subtotal is int && data.subtotal >= 1000 && data.subtotal <= 1000000000
+        && data.shippingCost is int && data.shippingCost >= 0 && data.shippingCost <= 10000000
+        && data.total is int && data.total == data.subtotal + data.shippingCost
+        && isValidOrderStatus(data.orderStatus)
+        && isValidPaymentStatus(data.paymentStatus)
+        && data.paymentMethodType in ['va_bca', 'qris', 'ewallet']
+        && isNonEmptyString(data.paymentMethodLabel, 2, 60)
+        && isNonEmptyString(data.paymentCode, 4, 80)
+        && isNonEmptyString(data.transactionId, 4, 80)
+        && isNonEmptyString(data.snapToken, 6, 120)
+        && (!('paidAt' in data) || data.paidAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll([
+          'orderId', 'orderNumber', 'ownerId', 'provider', 'transactionId',
+          'snapToken', 'paymentType', 'paymentMethodLabel', 'paymentCode',
+          'midtransStatus', 'status', 'grossAmount', 'signatureValid',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderId', 'orderNumber', 'ownerId', 'provider', 'transactionId',
+          'snapToken', 'paymentType', 'paymentMethodLabel', 'paymentCode',
+          'midtransStatus', 'status', 'grossAmount', 'signatureValid',
+          'settledAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.orderId)
+        && isNonEmptyString(data.orderNumber, 5, 40) && data.orderNumber.matches('^[A-Z0-9\\-]+$')
+        && isValidId(data.ownerId)
+        && data.provider == 'midtrans'
+        && isNonEmptyString(data.transactionId, 4, 80)
+        && isNonEmptyString(data.snapToken, 6, 120)
+        && data.paymentType in ['va_bca', 'qris', 'ewallet']
+        && isNonEmptyString(data.paymentMethodLabel, 2, 60)
+        && isNonEmptyString(data.paymentCode, 4, 80)
+        && isValidMidtransStatus(data.midtransStatus)
+        && isValidPaymentStatus(data.status)
+        && data.grossAmount is int && data.grossAmount >= 1000 && data.grossAmount <= 1000000000
+        && data.signatureValid is bool
+        && (!('settledAt' in data) || data.settledAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWebhookEvent(data) {
+      return data.keys().hasAll([
+          'provider', 'eventKey', 'orderId', 'orderNumber', 'ownerId',
+          'transactionId', 'transactionStatus', 'statusCode', 'grossAmount',
+          'signatureValid', 'processingStatus', 'processedAt'
+        ])
+        && data.keys().hasOnly([
+          'provider', 'eventKey', 'orderId', 'orderNumber', 'ownerId',
+          'transactionId', 'transactionStatus', 'statusCode', 'grossAmount',
+          'signatureValid', 'processingStatus', 'processedAt'
+        ])
+        && data.provider == 'midtrans'
+        && isNonEmptyString(data.eventKey, 4, 160)
+        && isValidId(data.orderId)
+        && isNonEmptyString(data.orderNumber, 5, 40) && data.orderNumber.matches('^[A-Z0-9\\-]+$')
+        && isValidId(data.ownerId)
+        && isNonEmptyString(data.transactionId, 1, 80)
+        && isValidMidtransStatus(data.transactionStatus)
+        && isNonEmptyString(data.statusCode, 1, 10)
+        && isNonEmptyString(data.grossAmount, 1, 30)
+        && data.signatureValid is bool
+        && data.processingStatus in ['PROCESSED', 'DUPLICATE_IGNORED', 'INVALID_SIGNATURE', 'ORDER_NOT_FOUND']
+        && data.processedAt is timestamp;
+    }
+
+    function isValidAdminProfile(data) {
+      return data.keys().hasAll(['name', 'email', 'title', 'initials', 'createdAt'])
+        && data.keys().hasOnly(['name', 'email', 'title', 'initials', 'createdAt'])
+        && isNonEmptyString(data.name, 2, 100)
+        && isNonEmptyString(data.email, 5, 160)
+        && isNonEmptyString(data.title, 2, 60)
+        && isNonEmptyString(data.initials, 1, 4)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidMeta(data) {
+      return data.keys().hasAll(['seeded', 'seededAt', 'seededBy'])
+        && data.keys().hasOnly(['seeded', 'seededAt', 'seededBy'])
+        && data.seeded is bool
+        && data.seededAt is timestamp
+        && isNonEmptyString(data.seededBy, 1, 128);
+    }
+
+    // === Collection Rules ===
+
+    // Public catalog categories
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId);
+      allow list: if resource.data.slug is string;
+      allow create: if isValidId(categoryId)
+        && isValidCategory(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(categoryId)
+        && isValidCategory(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'slug', 'description', 'updatedAt'])
+        && isAdmin();
+      allow delete: if isValidId(categoryId) && isAdmin();
+    }
+
+    // Public catalog products
+    match /products/{productId} {
+      allow get: if isValidId(productId) && (existing().isActive == true || isAdmin());
+      allow list: if resource.data.isActive == true || isAdmin();
+      allow create: if isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin()
+        && existsAfter(/databases/$(database)/documents/categories/$(incoming().categoryId));
+      allow update: if isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'categoryId', 'categoryName', 'categorySlug', 'name', 'slug', 'sku',
+            'description', 'price', 'stock', 'imageUrl', 'gallery', 'specs',
+            'isActive', 'updatedAt'
+          ])) ||
+          // Customer bounded atomic stock decrement during checkout
+          (isVerifiedUser()
+            && existing().isActive == true
+            && incoming().stock < existing().stock
+            && incoming().stock >= 0
+            && (existing().stock - incoming().stock) <= 99
+            && incoming().diff(existing()).affectedKeys().hasOnly(['stock', 'updatedAt']))
+        );
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    // Customer orders (PII isolated to owner or admin)
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (
+        isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isValidId(orderId)
+        && isVerifiedUser()
+        && isValidOrder(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (incoming().ownerId == request.auth.uid
+            && incoming().paymentStatus == 'PENDING'
+            && incoming().orderStatus == 'AWAITING_PAYMENT')
+          || isAdmin()
+        );
+      allow update: if isValidId(orderId)
+        && isVerifiedUser()
+        && isValidOrder(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().orderNumber == existing().orderNumber
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['orderStatus', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['paymentStatus', 'orderStatus', 'paidAt', 'updatedAt'])
+          )) ||
+          // Owner sandbox payment transition strictly while currently PENDING (terminal-state lock)
+          (existing().ownerId == request.auth.uid
+            && existing().paymentStatus == 'PENDING'
+            && incoming().paymentStatus in ['PAID', 'EXPIRED', 'CANCELLED', 'DENIED']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['paymentStatus', 'orderStatus', 'paidAt', 'updatedAt']))
+        );
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    // Midtrans payment records (isolated to owner or admin)
+    match /payments/{paymentId} {
+      allow get: if isValidId(paymentId) && (
+        isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isValidId(paymentId)
+        && isVerifiedUser()
+        && isValidPayment(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().ownerId == request.auth.uid || isAdmin())
+        && existsAfter(/databases/$(database)/documents/orders/$(incoming().orderId));
+      allow update: if isValidId(paymentId)
+        && isVerifiedUser()
+        && isValidPayment(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().orderId == existing().orderId
+        && incoming().orderNumber == existing().orderNumber
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid
+            && existing().status == 'PENDING'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['midtransStatus', 'status', 'signatureValid', 'settledAt', 'updatedAt']))
+        );
+      allow delete: if isValidId(paymentId) && isAdmin();
+    }
+
+    // Append-only webhook event audit logs
+    match /webhookEvents/{eventId} {
+      allow get: if isValidId(eventId) && (
+        isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isValidId(eventId)
+        && isVerifiedUser()
+        && isValidWebhookEvent(incoming())
+        && incoming().processedAt == request.time
+        && (incoming().ownerId == request.auth.uid || isAdmin())
+        && exists(/databases/$(database)/documents/orders/$(incoming().orderId));
+      allow update, delete: if false;
+    }
+
+    // Trusted admin allowlist
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isAdmin() || (isSignedIn() && uid == request.auth.uid));
+      allow list: if isAdmin();
+      allow create, update: if isValidId(uid) && isValidAdminProfile(incoming()) && isAdmin();
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // One-time demo seed sentinel
+    match /meta/{docId} {
+      allow get: if isValidId(docId) && isAdmin();
+      allow list: if false;
+      allow create, update: if isValidId(docId) && isValidMeta(incoming()) && isAdmin();
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,661 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+
+# ShopEase – E-Commerce Website
+
+**Online Shopping Platform with Midtrans Payment Integration**
+
+| Informasi | Detail |
+|---|---|
+| Nama proyek | ShopEase |
+| Jenis aplikasi | Website E-Commerce |
+| Platform | Web Responsive |
+| Frontend | Next.js (App Router) |
+| Backend | Next.js Route Handlers |
+| Bahasa pemrograman | TypeScript |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Payment Gateway | Midtrans Snap |
+| Bahasa antarmuka | Indonesia |
+| Target pengguna | Pembeli dan Admin |
+| Tingkat proyek | Menengah |
+| Versi dokumen | 1.0 |
+
+---
+
+## 1. Product Overview
+
+ShopEase adalah aplikasi website e-commerce yang dirancang untuk memudahkan pengguna melakukan pembelian produk secara online. Pengguna dapat melihat katalog produk, membuka detail produk, memasukkan produk ke keranjang, melakukan checkout, dan menyelesaikan pembayaran secara digital melalui Midtrans Payment Gateway.
+
+Aplikasi juga menyediakan dashboard admin untuk mengelola produk, memantau pesanan, melihat status pembayaran, dan memperoleh pembaruan transaksi secara otomatis.
+
+Sistem pembayaran terhubung dengan Midtrans. Notifikasi transaksi dari Midtrans diterima oleh backend, diverifikasi, lalu digunakan untuk memperbarui status pembayaran di database dan dashboard admin.
+
+## 2. Problem Statement
+
+Permasalahan yang ingin diselesaikan melalui aplikasi ini:
+
+1. Pembeli membutuhkan platform yang mudah digunakan untuk melihat dan membeli produk secara online.
+2. Proses pemesanan dan pembayaran perlu terintegrasi.
+3. Admin membutuhkan tempat untuk memantau transaksi tanpa memeriksa pembayaran secara manual.
+4. Status pesanan dan pembayaran perlu diperbarui secara akurat.
+5. Pengelolaan produk dan stok membutuhkan sistem yang terpusat.
+
+## 3. Product Goals
+
+- Menyediakan website belanja online yang mudah diakses.
+- Mempermudah proses pemesanan produk.
+- Mengintegrasikan pembayaran menggunakan Midtrans.
+- Memperbarui informasi status transaksi secara otomatis.
+- Menyediakan dashboard admin untuk mengelola toko.
+- Menjaga keamanan data pengguna dan transaksi.
+
+## 4. Target User dan User Roles
+
+### 4.1 Pembeli (Customer)
+
+Pengguna yang mengunjungi website untuk mencari, memilih, dan membeli produk.
+
+Kebutuhan:
+- Melihat katalog produk.
+- Melihat informasi produk.
+- Mengelola keranjang.
+- Melakukan checkout.
+- Membayar pesanan.
+- Melihat status dan riwayat pesanan.
+
+### 4.2 Admin
+
+Pengguna yang bertanggung jawab mengelola operasional toko.
+
+Kebutuhan:
+- Login ke dashboard.
+- Mengelola produk dan kategori.
+- Memantau pesanan.
+- Memantau pembayaran.
+- Melihat ringkasan dan laporan transaksi.
+- Memperbarui status pemrosesan atau pengiriman pesanan.
+
+## 5. Scope of Product
+
+### 5.1 In Scope
+
+Fitur yang termasuk dalam versi pertama:
+
+1. Halaman beranda.
+2. Katalog produk.
+3. Detail produk.
+4. Keranjang belanja.
+5. Checkout.
+6. Integrasi Midtrans Snap.
+7. Konfirmasi dan status pembayaran.
+8. Riwayat dan detail pesanan.
+9. Login admin.
+10. Dashboard admin.
+11. Manajemen produk dan kategori.
+12. Manajemen pesanan.
+13. Pembaruan status pembayaran melalui webhook.
+
+### 5.2 Out of Scope
+
+Fitur yang belum menjadi prioritas versi pertama:
+
+- Program membership dan loyalty point.
+- Voucher dan kupon diskon.
+- Rekomendasi produk berbasis AI.
+- Live chat pelanggan.
+- Aplikasi mobile Android/iOS.
+- Integrasi banyak toko atau marketplace.
+- Sistem kurir multi-provider yang kompleks.
+
+## 6. Functional Requirements
+
+Prioritas:
+- **Must:** wajib tersedia pada MVP.
+- **Should:** penting, tetapi dapat menyusul jika waktu terbatas.
+- **Could:** tambahan jika kapasitas memungkinkan.
+
+### 6.1 Beranda dan Katalog Produk
+
+| ID | Requirement | Prioritas |
+|---|---|---|
+| FR-01 | Sistem menampilkan halaman beranda. | Must |
+| FR-02 | Sistem menampilkan daftar produk aktif. | Must |
+| FR-03 | Pengguna dapat mencari produk. | Must |
+| FR-04 | Pengguna dapat memfilter produk berdasarkan kategori. | Should |
+| FR-05 | Sistem menampilkan harga dan ketersediaan stok. | Must |
+| FR-06 | Pengguna dapat membuka detail produk. | Must |
+
+### 6.2 Detail Produk
+
+| ID | Requirement | Prioritas |
+|---|---|---|
+| FR-07 | Menampilkan foto produk. | Must |
+| FR-08 | Menampilkan nama dan harga produk. | Must |
+| FR-09 | Menampilkan deskripsi produk. | Must |
+| FR-10 | Menampilkan informasi stok. | Must |
+| FR-11 | Pengguna dapat menentukan jumlah produk. | Must |
+| FR-12 | Pengguna dapat menambahkan produk ke keranjang. | Must |
+
+### 6.3 Keranjang Belanja
+
+| ID | Requirement | Prioritas |
+|---|---|---|
+| FR-13 | Pengguna dapat melihat isi keranjang. | Must |
+| FR-14 | Pengguna dapat menambah jumlah barang. | Must |
+| FR-15 | Pengguna dapat mengurangi jumlah barang. | Must |
+| FR-16 | Pengguna dapat menghapus produk. | Must |
+| FR-17 | Sistem menghitung subtotal setiap item. | Must |
+| FR-18 | Sistem menghitung total belanja. | Must |
+
+### 6.4 Checkout dan Pembayaran
+
+| ID | Requirement | Prioritas |
+|---|---|---|
+| FR-19 | Pengguna mengisi data penerima dan alamat. | Must |
+| FR-20 | Sistem menampilkan ringkasan pesanan. | Must |
+| FR-21 | Sistem membuat nomor pesanan unik. | Must |
+| FR-22 | Sistem membuat transaksi Midtrans melalui backend. | Must |
+| FR-23 | Sistem menampilkan alur pembayaran Midtrans Snap. | Must |
+| FR-24 | Sistem menerima notifikasi pembayaran dari Midtrans. | Must |
+| FR-25 | Sistem memverifikasi notifikasi dan memperbarui status pembayaran. | Must |
+| FR-26 | Pengguna dapat melihat status pembayaran. | Must |
+
+### 6.5 Dashboard Admin
+
+| ID | Requirement | Prioritas |
+|---|---|---|
+| FR-27 | Admin dapat login dan logout. | Must |
+| FR-28 | Admin dapat melihat ringkasan transaksi. | Must |
+| FR-29 | Admin dapat melihat daftar pesanan masuk. | Must |
+| FR-30 | Admin dapat melihat status pembayaran. | Must |
+| FR-31 | Admin dapat menambahkan produk. | Must |
+| FR-32 | Admin dapat mengedit produk. | Must |
+| FR-33 | Admin dapat menghapus atau menonaktifkan produk. | Must |
+| FR-34 | Admin dapat mengelola stok. | Must |
+| FR-35 | Admin dapat melihat detail pesanan. | Must |
+| FR-36 | Admin dapat memperbarui status pemrosesan/pengiriman. | Should |
+| FR-37 | Admin dapat melihat laporan transaksi. | Should |
+
+## 7. User Flow
+
+### 7.1 User Flow Pembeli
+
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[Buka website]
+    B --> C[Beranda / katalog]
+    C --> D[Pilih produk]
+    D --> E[Detail produk]
+    E --> F[Tambah ke keranjang]
+    F --> G[Lihat keranjang]
+    G --> H[Checkout]
+    H --> I[Isi data penerima]
+    I --> J[Konfirmasi pesanan]
+    J --> K[Backend membuat transaksi Midtrans]
+    K --> L[Pembayaran melalui Midtrans Snap]
+    L --> M{Status pembayaran}
+    M -->|Berhasil| N[Pesanan dibayar]
+    M -->|Pending| O[Menunggu pembayaran]
+    M -->|Gagal / kedaluwarsa| P[Informasikan status dan opsi tindak lanjut]
+    N --> Q([Selesai])
+    O --> Q
+    P --> Q
+```
+
+### 7.2 User Flow Admin
+
+```mermaid
+flowchart TD
+    A([Mulai]) --> B[Admin login]
+    B --> C{Autentikasi valid?}
+    C -->|Tidak| B
+    C -->|Ya| D[Dashboard]
+    D --> E[Lihat ringkasan transaksi]
+    D --> F[Lihat pesanan masuk]
+    D --> G[Kelola produk dan stok]
+    F --> H[Lihat detail pesanan dan pembayaran]
+    H --> I[Proses pesanan]
+    I --> J[Perbarui status pengiriman]
+    J --> K([Selesai])
+```
+
+## 8. Integrasi Payment Gateway Midtrans
+
+Aplikasi menggunakan **Midtrans Snap** sebagai layanan pembayaran. Metode pembayaran yang tersedia mengikuti konfigurasi dan aktivasi pada akun merchant Midtrans.
+
+### 8.1 Alur Integrasi
+
+1. Pembeli menekan tombol checkout.
+2. Backend Next.js memvalidasi keranjang, harga, dan stok berdasarkan database.
+3. Sistem membuat pesanan dengan status pembayaran `PENDING`.
+4. Backend membuat transaksi ke Midtrans menggunakan Server Key.
+5. Midtrans mengembalikan Snap Token.
+6. Frontend menggunakan Snap Token untuk membuka pembayaran Midtrans.
+7. Pembeli menyelesaikan atau meninggalkan proses pembayaran.
+8. Midtrans mengirim HTTP notification (webhook) ke endpoint backend.
+9. Backend memverifikasi notifikasi.
+10. Backend memperbarui status pembayaran dan pesanan sesuai aturan bisnis.
+11. Dashboard admin dan halaman status pesanan menampilkan data terbaru.
+
+### 8.2 Status Pembayaran
+
+Status dari Midtrans perlu dipetakan ke status internal aplikasi. Contoh status yang mungkin diterima:
+
+| Status Midtrans | Makna Umum | Tindakan Sistem |
+|---|---|---|
+| `pending` | Menunggu pembayaran | Tandai pembayaran pending |
+| `settlement` | Pembayaran selesai | Tandai pembayaran berhasil |
+| `capture` | Transaksi kartu berhasil ditangkap, sesuai hasil dan jenis transaksi | Verifikasi hasil transaksi lalu petakan |
+| `expire` | Transaksi kedaluwarsa | Tandai pembayaran kedaluwarsa |
+| `cancel` | Transaksi dibatalkan | Tandai pembayaran dibatalkan |
+| `deny` | Transaksi ditolak | Tandai pembayaran ditolak |
+| `refund` | Pengembalian dana | Catat refund |
+| `partial_refund` | Pengembalian dana sebagian | Catat refund sebagian |
+
+Status transaksi Midtrans dan status pemenuhan pesanan harus dipisahkan. Contohnya, pembayaran dapat berstatus `PAID`, sedangkan pesanan berstatus `PROCESSING` atau `SHIPPED`.
+
+### 8.3 Ketentuan Keamanan Pembayaran
+
+- Server Key dan Signature Secret Key hanya boleh digunakan di server.
+- Snap Token dibuat melalui backend.
+- Nominal pembayaran dihitung ulang dari data database, bukan mempercayai nominal dari browser.
+- Setiap pesanan memiliki order ID unik.
+- Webhook diverifikasi menggunakan mekanisme resmi Midtrans sebelum database diperbarui.
+- Webhook duplikat harus diproses secara idempotent.
+- Perubahan status harus mengikuti transisi yang valid.
+- Simpan ID transaksi dan informasi referensi yang diperlukan untuk rekonsiliasi.
+- Jangan menganggap redirect ke halaman sukses sebagai bukti pembayaran berhasil.
+- Sediakan mekanisme pengecekan status transaksi jika notifikasi terlambat atau gagal diterima.
+
+**Catatan verifikasi:** Ikuti dokumentasi Midtrans terbaru untuk mekanisme verifikasi notifikasi, termasuk validasi `signature_key` sesuai spesifikasi yang berlaku pada produk/API yang digunakan.
+
+## 9. Rancangan Dashboard Admin
+
+Dashboard admin menjadi pusat pemantauan aktivitas toko.
+
+| Komponen | Fungsi |
+|---|---|
+| Total Produk | Menampilkan jumlah produk aktif |
+| Total Pesanan | Menampilkan jumlah pesanan |
+| Pesanan Pending | Pesanan yang menunggu pembayaran |
+| Pembayaran Berhasil | Jumlah transaksi berhasil |
+| Total Penjualan | Akumulasi pembayaran berhasil, sesuai definisi laporan |
+| Pesanan Terbaru | Daftar pesanan terbaru |
+| Grafik Penjualan | Menampilkan tren penjualan |
+| Status Pembayaran | Memantau status transaksi |
+
+### 9.1 Struktur Menu Admin
+
+```text
+ADMIN DASHBOARD
+├── Dashboard
+│   ├── Total Produk
+│   ├── Total Pesanan
+│   ├── Total Penjualan
+│   └── Grafik Penjualan
+├── Produk
+│   ├── Daftar Produk
+│   ├── Tambah Produk
+│   └── Edit Produk
+├── Kategori
+│   ├── Daftar Kategori
+│   └── Tambah Kategori
+├── Pesanan
+│   ├── Semua Pesanan
+│   ├── Pesanan Pending
+│   └── Pesanan Berhasil
+├── Pembayaran
+│   ├── Status Pembayaran
+│   └── Riwayat Transaksi
+└── Logout
+```
+
+Dashboard sebaiknya mengambil status pembayaran dari database yang sudah diperbarui oleh webhook. Pembaruan tampilan dapat menggunakan polling berkala atau mekanisme real-time jika dibutuhkan.
+
+## 10. Non-Functional Requirements
+
+| ID | Kebutuhan | Penjelasan |
+|---|---|---|
+| NFR-01 | Performance | Halaman dan API memiliki waktu respons yang wajar. |
+| NFR-02 | Responsive | Mendukung desktop, tablet, dan smartphone. |
+| NFR-03 | Security | Data pengguna dan transaksi terlindungi. |
+| NFR-04 | Availability | Website dapat diakses sesuai ketersediaan hosting. |
+| NFR-05 | Usability | Antarmuka mudah dipahami dan digunakan. |
+| NFR-06 | Reliability | Data transaksi tersimpan secara konsisten. |
+| NFR-07 | Scalability | Sistem dapat dikembangkan saat kebutuhan meningkat. |
+| NFR-08 | Maintainability | Kode terstruktur dan mudah dirawat. |
+| NFR-09 | Accessibility | Navigasi, label, kontras, dan form memperhatikan aksesibilitas. |
+
+## 11. Technology Stack
+
+| Teknologi | Kegunaan |
+|---|---|
+| Next.js App Router | Framework aplikasi full-stack |
+| TypeScript | Bahasa pemrograman bertipe |
+| Tailwind CSS | Styling antarmuka |
+| shadcn/ui | Komponen UI |
+| PostgreSQL | Database relasional |
+| Prisma ORM | Akses dan pengelolaan database |
+| Midtrans Snap | Payment Gateway |
+| Zod | Validasi data |
+| React Hook Form | Pengelolaan form |
+| Auth.js atau solusi autentikasi setara | Autentikasi admin |
+| Recharts | Grafik dashboard |
+| Vercel atau hosting Node.js setara | Deployment |
+
+Next.js digunakan untuk frontend dan backend melalui Route Handlers pada direktori `app`. Backend terpisah tidak diperlukan untuk MVP, selama kebutuhan aplikasi masih dapat ditangani dengan baik oleh arsitektur ini.
+
+## 12. Database Design
+
+Database menggunakan PostgreSQL dengan Prisma ORM.
+
+### 12.1 Tabel Database
+
+| Tabel | Kolom Utama |
+|---|---|
+| `users` | id, name, email, password_hash, role |
+| `categories` | id, name, slug |
+| `products` | id, category_id, name, slug, description, price, stock, image_url, is_active |
+| `carts` | id, user_id atau session_id |
+| `cart_items` | id, cart_id, product_id, quantity |
+| `orders` | id, user_id, order_number, subtotal, total, order_status, payment_status |
+| `order_items` | id, order_id, product_id, product_name, unit_price, quantity, subtotal |
+| `payments` | id, order_id, provider, transaction_id, order_id_provider, payment_type, status, gross_amount |
+| `order_addresses` | id, order_id, recipient_name, phone, address |
+| `notifications` | id, order_id, type, message, is_read |
+| `webhook_events` | id, provider, event_key, payload, processed_at, processing_status |
+
+### 12.2 Relasi Database
+
+```mermaid
+erDiagram
+    USERS ||--o{ ORDERS : places
+    CATEGORIES ||--o{ PRODUCTS : contains
+    ORDERS ||--|{ ORDER_ITEMS : includes
+    PRODUCTS ||--o{ ORDER_ITEMS : referenced_by
+    ORDERS ||--o{ PAYMENTS : has
+    ORDERS ||--|| ORDER_ADDRESSES : has
+    ORDERS ||--o{ NOTIFICATIONS : generates
+    PAYMENTS ||--o{ WEBHOOK_EVENTS : receives
+```
+
+### 12.3 Aturan Database
+
+- Harga produk dalam pesanan disimpan sebagai snapshot agar perubahan harga produk tidak mengubah transaksi lama.
+- Produk yang pernah dipesan sebaiknya dinonaktifkan, bukan langsung dihapus permanen.
+- Nomor pesanan harus unik.
+- Satu pesanan dapat memiliki beberapa percobaan pembayaran; karena itu relasi `orders` ke `payments` sebaiknya 1:N jika pembayaran ulang didukung.
+- Gunakan transaksi database saat membuat pesanan dan mengelola stok.
+- Simpan jumlah uang menggunakan tipe numerik/decimal atau integer dalam satuan terkecil sesuai konvensi aplikasi, bukan floating point.
+- Data webhook sensitif harus dibatasi aksesnya dan tidak menyimpan rahasia autentikasi.
+
+## 13. System Architecture
+
+Arsitektur aplikasi menggunakan pendekatan full-stack Next.js.
+
+```mermaid
+flowchart TB
+    U[Customer / Admin Browser] <-->|HTTPS| N[Next.js Application]
+    N --> R[Next.js Route Handlers]
+    R <-->|Prisma ORM| DB[(PostgreSQL)]
+    R -->|Create transaction| M[Midtrans Snap API]
+    M -->|Snap Token| R
+    R -->|Token / payment flow| U
+    M -->|HTTP Notification / Webhook| W[Webhook Route Handler]
+    W -->|Verify and update| DB
+    DB -->|Updated order/payment data| N
+```
+
+### 13.1 Alur Komunikasi Sistem
+
+- Frontend meminta data produk dari backend.
+- Backend mengambil data dari PostgreSQL melalui Prisma.
+- Pembeli checkout dan backend membuat pesanan.
+- Backend berkomunikasi dengan Midtrans untuk membuat transaksi.
+- Midtrans mengirim webhook ke endpoint Next.js.
+- Backend memverifikasi notifikasi dan memperbarui database.
+- Dashboard admin membaca status terbaru dari database.
+
+## 14. API Endpoint Specification
+
+Semua endpoint di bawah merupakan rancangan awal dan dapat disesuaikan saat implementasi.
+
+### 14.1 Public API
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/products` | Mengambil daftar produk |
+| GET | `/api/products/[id]` | Mengambil detail produk |
+| GET | `/api/categories` | Mengambil kategori |
+
+### 14.2 Customer API
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/cart` | Melihat keranjang |
+| POST | `/api/cart` | Menambahkan produk |
+| PATCH | `/api/cart/[id]` | Mengubah jumlah |
+| DELETE | `/api/cart/[id]` | Menghapus produk |
+| POST | `/api/checkout` | Membuat pesanan dan memulai checkout |
+| GET | `/api/orders` | Melihat riwayat pesanan |
+| GET | `/api/orders/[id]` | Melihat detail pesanan |
+| GET | `/api/payments/[id]` | Melihat status pembayaran |
+
+### 14.3 Payment API
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| POST | `/api/payments/create` | Membuat transaksi Midtrans |
+| POST | `/api/payments/webhook` | Menerima notifikasi Midtrans |
+| GET | `/api/payments/status/[id]` | Memeriksa status pembayaran |
+
+### 14.4 Admin API
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/admin/dashboard` | Mengambil data dashboard |
+| GET | `/api/admin/products` | Mengambil daftar produk |
+| POST | `/api/admin/products` | Menambah produk |
+| PATCH | `/api/admin/products/[id]` | Mengedit produk |
+| DELETE | `/api/admin/products/[id]` | Menghapus/menonaktifkan produk |
+| GET | `/api/admin/orders` | Mengambil daftar pesanan |
+| PATCH | `/api/admin/orders/[id]` | Memperbarui status pemrosesan pesanan |
+| GET | `/api/admin/payments` | Mengambil daftar pembayaran |
+| GET | `/api/admin/reports` | Mengambil laporan transaksi |
+
+Semua endpoint admin wajib memeriksa autentikasi dan hak akses admin. Endpoint pembayaran dan webhook harus memiliki validasi serta penanganan error yang sesuai.
+
+## 15. Halaman dan URL Website
+
+| Halaman | URL |
+|---|---|
+| Beranda | `/` |
+| Katalog | `/products` |
+| Detail produk | `/products/[slug]` |
+| Keranjang | `/cart` |
+| Checkout | `/checkout` |
+| Pembayaran | `/payment` |
+| Riwayat pesanan | `/orders` |
+| Detail pesanan | `/orders/[id]` |
+| Login admin | `/admin/login` |
+| Dashboard admin | `/admin/dashboard` |
+| Produk admin | `/admin/products` |
+| Pesanan admin | `/admin/orders` |
+| Pembayaran admin | `/admin/payments` |
+
+## 16. Business Rules
+
+1. Pembeli tidak dapat checkout jika keranjang kosong.
+2. Jumlah produk yang dipesan tidak boleh melebihi stok yang tersedia.
+3. Harga produk harus divalidasi ulang di server saat checkout.
+4. Total pembayaran dihitung berdasarkan data produk dari database dan komponen biaya yang berlaku.
+5. Setiap pesanan harus memiliki nomor unik.
+6. Pesanan tidak dianggap berhasil hanya karena pembeli kembali ke halaman sukses.
+7. Status pembayaran hanya diperbarui berdasarkan notifikasi yang sudah diverifikasi atau hasil pemeriksaan resmi ke Midtrans.
+8. Pesanan yang sudah dibayar tidak boleh dibayar kembali tanpa alur yang sah.
+9. Stok dikelola secara konsisten untuk mencegah overselling.
+10. Hanya admin yang dapat mengakses fitur pengelolaan toko.
+11. Admin tidak boleh mengubah status pembayaran secara sembarangan.
+12. Perubahan status penting harus tercatat dalam log.
+13. Sistem harus menetapkan aturan masa berlaku pesanan pending dan pelepasan stok yang jelas.
+14. Pembaruan status harus idempotent dan tidak boleh mengembalikan transaksi ke status yang tidak valid.
+
+## 17. Security Requirements
+
+- Password disimpan menggunakan algoritma hashing yang sesuai, bukan teks biasa.
+- Gunakan HTTPS pada deployment.
+- Validasi input menggunakan Zod atau validator setara.
+- Lindungi halaman dan API admin dengan autentikasi serta otorisasi berbasis peran (RBAC).
+- Terapkan proteksi terhadap XSS, CSRF, dan SQL injection sesuai konteks teknologi.
+- Batasi percobaan login dan request API yang berisiko.
+- Simpan kredensial Midtrans di environment variables server.
+- Jangan mengirim Server Key atau Signature Secret Key ke browser.
+- Verifikasi signature setiap webhook sebelum memprosesnya.
+- Terapkan idempotency untuk mencegah pemrosesan notifikasi berulang.
+- Catat aktivitas penting dan perubahan status transaksi.
+- Jangan mencatat password, secret key, atau data sensitif ke log.
+
+### 17.1 Contoh Environment Variables
+
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
+
+MIDTRANS_SERVER_KEY="your_server_key"
+MIDTRANS_CLIENT_KEY="your_client_key"
+MIDTRANS_IS_PRODUCTION="false"
+
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
+```
+
+Nama dan konfigurasi variabel harus disesuaikan dengan SDK serta mekanisme verifikasi Midtrans yang digunakan. Semua variabel rahasia harus hanya diakses dari server. Variabel dengan awalan `NEXT_PUBLIC_` dapat terekspos ke browser, sehingga tidak boleh digunakan untuk menyimpan rahasia.
+
+## 18. Acceptance Criteria
+
+| No. | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| 1 | Membuka website | Beranda tampil |
+| 2 | Membuka katalog | Produk aktif tampil |
+| 3 | Memilih produk | Detail produk tampil |
+| 4 | Menambahkan produk ke keranjang | Produk tersimpan |
+| 5 | Mengubah jumlah produk | Subtotal dan total diperbarui |
+| 6 | Checkout dengan keranjang kosong | Sistem menolak checkout |
+| 7 | Checkout dengan data valid | Pesanan dibuat |
+| 8 | Membuka pembayaran | Midtrans Snap tampil |
+| 9 | Pembayaran berhasil | Status pembayaran diperbarui menjadi berhasil setelah verifikasi |
+| 10 | Pembayaran pending | Status menunggu pembayaran |
+| 11 | Pembayaran gagal/kedaluwarsa | Status sesuai notifikasi |
+| 12 | Admin membuka dashboard | Data transaksi tampil |
+| 13 | Admin menambahkan produk | Produk tersimpan |
+| 14 | Admin melihat pesanan | Daftar pesanan tampil |
+| 15 | Webhook valid diterima | Database diperbarui |
+| 16 | Webhook dengan signature tidak valid | Notifikasi ditolak dan tidak mengubah status |
+| 17 | Webhook duplikat diterima | Transaksi tidak diproses ganda |
+| 18 | Pengguna biasa membuka dashboard admin | Akses ditolak |
+
+## 19. Development Roadmap
+
+Estimasi berikut merupakan target awal dan dapat berubah sesuai kemampuan tim serta kompleksitas implementasi.
+
+| Tahap | Pekerjaan | Estimasi |
+|---|---|---:|
+| 1 | Analisis kebutuhan dan desain UI/UX | 2 hari |
+| 2 | Setup Next.js dan database | 1 hari |
+| 3 | Pengembangan beranda dan katalog | 2 hari |
+| 4 | Detail produk dan keranjang | 2 hari |
+| 5 | Checkout dan sistem pesanan | 2 hari |
+| 6 | Integrasi Midtrans Sandbox | 2 hari |
+| 7 | Dashboard admin | 3 hari |
+| 8 | Pengujian sistem | 2 hari |
+| 9 | Deployment | 1 hari |
+| | **Total estimasi** | **17 hari kerja** |
+
+## 20. Testing Plan
+
+### 20.1 Functional Testing
+
+- Memastikan semua tombol dan navigasi berfungsi.
+- Memastikan keranjang menghitung total dengan benar.
+- Memastikan checkout memvalidasi stok dan harga.
+- Memastikan pesanan tersimpan dengan benar.
+
+### 20.2 Payment Testing
+
+- Menguji pembayaran berhasil.
+- Menguji pembayaran tertunda.
+- Menguji pembayaran ditolak.
+- Menguji transaksi kedaluwarsa.
+- Menguji webhook yang dikirim lebih dari sekali.
+- Menguji notifikasi dengan signature tidak valid.
+- Menguji kondisi webhook terlambat atau tidak diterima.
+
+### 20.3 Security Testing
+
+- Menguji pembatasan akses dashboard admin.
+- Memastikan Server Key tidak terlihat di browser.
+- Menguji validasi data dan otorisasi API.
+- Menguji verifikasi signature webhook.
+- Menguji perlindungan terhadap pemrosesan transaksi ganda.
+
+### 20.4 Responsive Testing
+
+- Menguji tampilan desktop.
+- Menguji tampilan tablet.
+- Menguji tampilan smartphone.
+
+## 21. MVP (Minimum Viable Product)
+
+Untuk versi pertama, fokus pada fitur yang benar-benar dibutuhkan.
+
+### Pembeli
+
+- Beranda dan katalog produk.
+- Detail produk.
+- Keranjang belanja.
+- Checkout.
+- Pembayaran Midtrans.
+- Status pembayaran.
+- Riwayat pesanan.
+
+### Admin
+
+- Login admin.
+- Dashboard transaksi.
+- Manajemen produk.
+- Manajemen pesanan.
+- Monitoring pembayaran.
+
+Fitur seperti voucher, notifikasi WhatsApp, ulasan produk, dan laporan lanjutan dapat ditambahkan pada versi berikutnya.
+
+## 22. Referensi Dokumentasi Resmi
+
+1. [Next.js Documentation](https://nextjs.org/docs) — Dokumentasi framework Next.js.
+2. [Next.js Route Handlers](https://nextjs.org/docs/app/getting-started/route-handlers) — Pengembangan API backend.
+3. [Midtrans Snap Integration Guide](https://docs.midtrans.com/docs/snap-snap-integration-guide) — Panduan integrasi pembayaran.
+4. [Midtrans HTTP Notifications](https://docs.midtrans.com/docs/https-notification-webhooks) — Notifikasi pembayaran otomatis.
+5. [Midtrans Access Keys](https://docs.midtrans.com/docs/access-keys) — Pengelolaan kredensial pembayaran.
+6. [Prisma Documentation](https://www.prisma.io/docs) — Pengelolaan database.
+
+## 23. Kesimpulan
+
+ShopEase merupakan aplikasi e-commerce berbasis Next.js yang mengintegrasikan Midtrans sebagai payment gateway. Sistem dirancang dengan dua jenis pengguna, yaitu pembeli dan admin.
+
+Pembeli dapat melakukan aktivitas belanja mulai dari melihat katalog produk, memilih produk, memasukkan produk ke keranjang, melakukan checkout, hingga menyelesaikan pembayaran. Sementara itu, admin dapat mengelola produk, memantau pesanan, dan menerima pembaruan status pembayaran melalui dashboard.
+
+Dengan menggunakan Next.js, PostgreSQL, Prisma ORM, dan Midtrans Snap, aplikasi ini dapat dikembangkan menjadi platform e-commerce yang terstruktur, responsif, aman, dan mudah dikembangkan lebih lanjut.
+
+## 24. Rekomendasi Urutan Pengerjaan
+
+1. Setup project Next.js + TypeScript.
+2. Setup PostgreSQL + Prisma.
+3. Buat autentikasi admin.
+4. Buat katalog dan detail produk.
+5. Buat keranjang belanja.
+6. Buat checkout dan sistem pesanan.
+7. Integrasikan Midtrans Sandbox.
+8. Buat dan uji webhook pembayaran.
+9. Buat dashboard admin.
+10. Uji seluruh alur transaksi.
+11. Deploy aplikasi dan konfigurasi Midtrans Production setelah pengujian selesai.
+
+**Catatan implementasi:** Jangan menganggap integrasi pembayaran selesai sebelum webhook tervalidasi dan skenario transaksi pending, berhasil, gagal, kedaluwarsa, serta notifikasi duplikat sudah diuji.
+ You can hotlink images from the html

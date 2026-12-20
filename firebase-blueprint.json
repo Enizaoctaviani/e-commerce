@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Product category displayed in the ShopEase catalog and admin panel.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "description": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item with pricing, stock, specifications, and image gallery.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "categoryName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "categorySlug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 3, "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9-]+$" },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "price": { "type": "integer", "description": "Price in IDR" },
+        "stock": { "type": "integer", "description": "Available unit count" },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "gallery": { "type": "array", "description": "Up to 5 image URLs" },
+        "specs": { "type": "array", "description": "Up to 6 label/value product specs" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "categoryId",
+        "categoryName",
+        "categorySlug",
+        "name",
+        "slug",
+        "sku",
+        "description",
+        "price",
+        "stock",
+        "imageUrl",
+        "gallery",
+        "specs",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order containing shipping PII, items snapshot, and fulfillment/payment status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 5, "maxLength": 40, "pattern": "^[A-Z0-9-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "items": { "type": "array", "description": "1 to 20 ordered item snapshots" },
+        "recipientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 24 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "address": { "type": "string", "minLength": 8, "maxLength": 400 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "postalCode": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "subtotal": { "type": "integer" },
+        "shippingCost": { "type": "integer" },
+        "total": { "type": "integer" },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["AWAITING_PAYMENT", "PROCESSING", "SHIPPED", "COMPLETED", "CANCELLED"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["PENDING", "PAID", "EXPIRED", "CANCELLED", "DENIED", "REFUNDED"]
+        },
+        "paymentMethodType": { "type": "string", "enum": ["va_bca", "qris", "ewallet"] },
+        "paymentMethodLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "paymentCode": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "transactionId": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "snapToken": { "type": "string", "minLength": 6, "maxLength": 120 },
+        "paidAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "ownerId",
+        "items",
+        "recipientName",
+        "phone",
+        "email",
+        "address",
+        "city",
+        "postalCode",
+        "subtotal",
+        "shippingCost",
+        "total",
+        "orderStatus",
+        "paymentStatus",
+        "paymentMethodType",
+        "paymentMethodLabel",
+        "paymentCode",
+        "transactionId",
+        "snapToken",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Midtrans payment attempt record linked to an Order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 5, "maxLength": 40, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "orderNumber": { "type": "string", "minLength": 5, "maxLength": 40, "pattern": "^[A-Z0-9-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "provider": { "type": "string", "enum": ["midtrans"] },
+        "transactionId": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "snapToken": { "type": "string", "minLength": 6, "maxLength": 120 },
+        "paymentType": { "type": "string", "enum": ["va_bca", "qris", "ewallet"] },
+        "paymentMethodLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "paymentCode": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "midtransStatus": {
+          "type": "string",
+          "enum": ["pending", "settlement", "capture", "expire", "cancel", "deny", "refund", "partial_refund"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "PAID", "EXPIRED", "CANCELLED", "DENIED", "REFUNDED"]
+        },
+        "grossAmount": { "type": "integer" },
+        "signatureValid": { "type": "boolean" },
+        "settledAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId",
+        "orderNumber",
+        "ownerId",
+        "provider",
+        "transactionId",
+        "snapToken",
+        "paymentType",
+        "paymentMethodLabel",
+        "paymentCode",
+        "midtransStatus",
+        "status",
+        "grossAmount",
+        "signatureValid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WebhookEvent": {
+      "title": "WebhookEvent",
+      "description": "Append-only Midtrans webhook audit log entry.",
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string", "enum": ["midtrans"] },
+        "eventKey": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "orderId": { "type": "string", "minLength": 5, "maxLength": 40, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "orderNumber": { "type": "string", "minLength": 5, "maxLength": 40, "pattern": "^[A-Z0-9-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "transactionId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "transactionStatus": {
+          "type": "string",
+          "enum": ["pending", "settlement", "capture", "expire", "cancel", "deny", "refund", "partial_refund"]
+        },
+        "statusCode": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "grossAmount": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "signatureValid": { "type": "boolean" },
+        "processingStatus": {
+          "type": "string",
+          "enum": ["PROCESSED", "DUPLICATE_IGNORED", "INVALID_SIGNATURE", "ORDER_NOT_FOUND"]
+        },
+        "processedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "provider",
+        "eventKey",
+        "orderId",
+        "orderNumber",
+        "ownerId",
+        "transactionId",
+        "transactionStatus",
+        "statusCode",
+        "grossAmount",
+        "signatureValid",
+        "processingStatus",
+        "processedAt"
+      ]
+    },
+    "AdminProfile": {
+      "title": "AdminProfile",
+      "description": "Authorized store administrator document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "title", "initials", "createdAt"]
+    },
+    "MetaState": {
+      "title": "MetaState",
+      "description": "Sentinel metadata document tracking one-time catalog seeding.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededAt": { "type": "string", "format": "date-time" },
+        "seededBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["seeded", "seededAt", "seededBy"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "Category" },
+      "description": "Publicly readable catalog categories; writable only by verified admins."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Publicly readable active products; full management by verified admins; bounded atomic stock decrement on verified checkout."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer orders containing PII; strictly readable only by order owner or verified admin."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "Payment" },
+      "description": "Midtrans payment attempt records linked to orders; readable only by owner or verified admin."
+    },
+    "/webhookEvents/{eventId}": {
+      "schema": { "$ref": "WebhookEvent" },
+      "description": "Immutable append-only Midtrans webhook notification audit logs."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "AdminProfile" },
+      "description": "Trusted admin allowlist keyed by Firebase Auth UID."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "MetaState" },
+      "description": "Sentinel document preventing repeated demo seeding."
+    }
+  }
+}
